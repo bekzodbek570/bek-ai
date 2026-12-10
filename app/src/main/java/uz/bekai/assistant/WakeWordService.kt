@@ -1,4 +1,3 @@
-
 package uz.bekai.assistant
 
 import android.app.Notification
@@ -11,26 +10,30 @@ import android.os.IBinder
 
 class WakeWordService : Service() {
 
+    private val channelId = "bek_ai_mic"
+
     override fun onCreate() {
         super.onCreate()
+        createNotification()
+    }
 
-        val channelId = "bek_ai_mic"
+    private fun createNotification() {
+        val manager = getSystemService(NotificationManager::class.java)
 
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             val channel = NotificationChannel(
                 channelId,
-                "BEK AI ovozli boshqaruv",
+                "BEK AI ovozli yordamchi",
                 NotificationManager.IMPORTANCE_LOW
             )
-
-            getSystemService(NotificationManager::class.java)
-                .createNotificationChannel(channel)
+            manager.createNotificationChannel(channel)
         }
 
         val notification = Notification.Builder(this, channelId)
             .setContentTitle("BEK AI faol")
-            .setContentText("Ovozli boshqaruv xizmati ishlayapti")
+            .setContentText("Ovozli yordamchi xizmati ishga tushdi")
             .setSmallIcon(android.R.drawable.ic_btn_speak_now)
+            .setOngoing(true)
             .build()
 
         startForeground(1001, notification)
@@ -41,10 +44,8 @@ class WakeWordService : Service() {
         flags: Int,
         startId: Int
     ): Int {
-        return START_STICKY
+        return START_NOT_STICKY
     }
 
-    override fun onBind(intent: Intent?): IBinder? {
-        return null
-    }
+    override fun onBind(intent: Intent?): IBinder? = null
 }
