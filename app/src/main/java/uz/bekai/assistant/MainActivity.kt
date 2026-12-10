@@ -1,4 +1,3 @@
-
 package uz.bekai.assistant
 
 import android.Manifest
